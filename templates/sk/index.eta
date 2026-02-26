@@ -1,0 +1,46 @@
+<% layout("/sk/layout") %>
+
+<%~ include("/sk/partials/navbar") %>
+
+<% if (it.data?.[0]) { %>
+    <div class="stats">
+        <div class="indoor">
+            <h3>vnútorné</h3>
+            <p>teplota: <%= it.data?.[0].indoorTemp / 100 %> °C</p>
+            <p>tlak: <%= it.data?.[0].indoorPressure / 100 %> hPa</p>
+            <p>vlhkosť: <%= it.data?.[0].indoorHumidity / 100 %>%</p>
+            <p>nadmorská výška: <%= it.data?.[0].indoorAltitude / 100 %>m</p>
+        </div>
+        <div class="outdoor">
+            <h3>vonkajšie</h3>
+            <p>pripojené: <%= it.data?.[0].outdoorConnected %></p>
+            <p>teplota: <%= it.data?.[0].outdoorTemp / 100 %> °C</p>
+            <p>tlak: <%= it.data?.[0].outdoorPressure / 100 %> hPa</p>
+            <p>vlhkosť: <%= it.data?.[0].outdoorHumidity / 100 %>%</p>
+            <p>nadmorská výška: <%= it.data?.[0].outdoorAltitude / 100 %>m</p>
+        </div>
+    </div>
+<% } %>
+
+<h3>dáta</h3>
+
+<% if (it.data?.length) { %>
+    <div>
+        <table>
+            <tr>
+                <th>čas</th>
+                <th>vnútorné</th>
+                <th>vonkajšie</th>
+            </tr>
+            <% for (const item of it.data) { %>
+                <tr>
+                    <td><%= item.timestamp %></td>
+                    <td><strong>teplota:</strong> <%= item.indoorTemp / 100 %> °C, <strong>tlak:</strong> <%= item.indoorPressure / 100 %> hPa, <strong>vlhkosť:</strong> <%= item.indoorHumidity / 100 %>%, <strong>nadmorská výška:</strong> <%= item.indoorAltitude / 100 %>m</td>
+                    <td><strong>pripojené:</strong> <%= item.outdoorConnected %>, <strong>teplota:</strong> <%= item.outdoorTemp / 100 %> °C, <strong>tlak:</strong> <%= item.outdoorPressure  / 100%>hPa, <strong>vlhkosť:</strong> <%= item.outdoorHumidity / 100 %>%, <strong>nadmorská výška:</strong> <%= item.outdoorAltitude / 100 %>m</td>
+                </tr>
+            <% } %>
+        </table>
+    </div>
+<% } else { %>
+    <p>zatiaľ žiadne dáta. :(</p>
+<% } %>

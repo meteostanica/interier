@@ -1,0 +1,15 @@
+# bun packages
+node_modules
+bun.lock
+
+# vs code
+.vscode
+
+# secrets
+.env
+
+# sqlite databases
+data/**
+
+# keep empty folders
+!**/.gitkeep
