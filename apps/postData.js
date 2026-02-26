@@ -6,5 +6,5 @@ setInterval(() => {
     const data = Meteostanica.getData()[0]
     socket.send(JSON.stringify(data))
 
-    console.log(`indoor: ${data.indoorTemp}, outdoor: ${data.outdoorConnected} - ${data.outdoorTemp}°C`)
+    console.log(`indoor: ${data.indoorTemp / 100}°C, outdoor: ${data.outdoorConnected} - ${data.outdoorTemp / 100}°C`)
 }, process.env.DATA_POST_INTERVAL * 1000)
