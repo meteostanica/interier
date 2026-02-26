@@ -129,6 +129,8 @@ async def write_task():
 
         conn.commit()
 
+        print(f"indoor: {indoorValues["Temperature"]}°C, outdoor: {outdoorConnected} - {outdoorValues["Temperature"]}°C")
+
         await asyncio.sleep(10)
 
 async def main():

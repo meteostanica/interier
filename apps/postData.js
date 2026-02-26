@@ -5,4 +5,6 @@ const socket = new WebSocket(`${process.env.BACKEND_URL}/ws/sendData/${process.e
 setInterval(() => {
     const data = Meteostanica.getData()[0]
     socket.send(JSON.stringify(data))
+
+    console.log(`indoor: ${data.indoorTemp}, outdoor: ${data.outdoorConnected} - ${data.outdoorTemp}°C`)
 }, process.env.DATA_POST_INTERVAL * 1000)
