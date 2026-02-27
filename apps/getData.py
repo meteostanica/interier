@@ -67,7 +67,8 @@ async def ble_task():
                 await client.start_notify(HUMIDITY_UUID, notification_handler)
                 await client.start_notify(ALTITUDE_UUID, notification_handler)
 
-                await asyncio.sleep(1)
+                while (client.is_connected):
+                    await asyncio.sleep(1)
         except Exception:
             outdoorConnected = 0
             print("exception while connecting or getting data")
