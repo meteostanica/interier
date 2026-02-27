@@ -56,12 +56,13 @@ async def ble_task():
             outdoorConnected = 0
 
             print("no device found, wait then scan again")
-            await asyncio.sleep(30)
+            await asyncio.sleep(10)
             continue
 
         try:
             async with BleakClient(device, disconnected_callback=lambda c: disconnect_event.set()) as client:
                 outdoorConnected = 1
+                print(f"connected to {outdoorName}")
 
                 await client.start_notify(TEMP_UUID, notification_handler)
                 await client.start_notify(PRESSURE_UUID, notification_handler)
@@ -128,6 +129,8 @@ async def write_task():
         ))
 
         conn.commit()
+
+        print(f"indoor: {indoorValues["Temperature"] / 100}°C, outdoor: {outdoorConnected} - {outdoorValues["Temperature"]}°C")
 
         await asyncio.sleep(10)
 
