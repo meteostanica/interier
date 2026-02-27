@@ -11,5 +11,8 @@ bun.lock
 # sqlite databases
 data/**
 
+# ignore built webview app
+apps/webview
+
 # keep empty folders
 !**/.gitkeep

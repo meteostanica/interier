@@ -6,6 +6,7 @@
   },
   "dependencies": {
     "elysia": "^1.4.25",
-    "eta": "^4.5.1"
+    "eta": "^4.5.1",
+    "webview-bun": "^2.4.0"
   }
 }
