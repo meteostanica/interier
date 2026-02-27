@@ -1,0 +1,13 @@
+[Unit]
+Description=meteostanica interier - webserver
+After=network.target
+Wants=network-online.target
+
+[Service]
+Restart=always
+Type=simple
+ExecStart=/home/meteostanica/.bun/bin/bun apps/webserver.js
+WorkingDirectory=/home/meteostanica/interier
+
+[Install]
+WantedBy=multi-user.target

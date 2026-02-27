@@ -1,0 +1,12 @@
+[Unit]
+Description=meteostanica interier - getData
+After=hciuart.service bluetooth.target
+
+[Service]
+Restart=always
+Type=simple
+ExecStart=/usr/bin/python3 -u apps/getData.py
+WorkingDirectory=/home/meteostanica/interier
+
+[Install]
+WantedBy=multi-user.target
