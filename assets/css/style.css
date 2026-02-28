@@ -1,5 +1,9 @@
 body {
     padding-inline: 10%;
+    min-height: 100dvh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 nav {
@@ -82,4 +86,40 @@ tr:nth-child(even) {
 
 span.error {
     color: red;
+}
+
+#mainStats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: auto;
+    justify-content: center;
+    align-items: center;
+}
+
+#mainStats > .message {
+    background-color: lightcoral;
+    border: 2px solid red;
+    padding: 0.5rem 2rem;
+    width: 100%;
+    border-radius: 1rem;
+}
+
+.messageTitle {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+#mainStats > .stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+}
+
+#mainStats > .stats > div {
+    background-color: #dddddd;
+    padding: 0.5rem 2rem;
+    border-radius: 1rem;
 }
