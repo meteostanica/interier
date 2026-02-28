@@ -1,10 +1,9 @@
 <% layout("/sk/layout") %>
 
-<%~ include("/sk/partials/navbar") %>
+<% /* <%~ include("/sk/partials/navbar") %> */ %>
 
 <div id="mainStats">
     <div class="message">
-        <span class="messageTitle">datum cas</span>
         <p>oops</p>
     </div>
     
@@ -13,9 +12,9 @@
     </div>
 
     <div class="stats">
-        <div id="vnutorne">
+        <div class="wrapper">
             <h3>vnútorné</h3>
-            <div class="indoor">
+            <div class="values indoor">
                 <p>teplota: <%= it.data?.[0]?.indoorTemp / 100 %> °C</p>
                 <p>tlak: <%= it.data?.[0]?.indoorPressure / 100 %> hPa</p>
                 <p>vlhkosť: <%= it.data?.[0]?.indoorHumidity / 100 %>%</p>
@@ -23,9 +22,9 @@
             </div>
         </div>
 
-        <div id="vonkajsie">
-        <h3>vonkajšie</h3>
-            <div class="outdoor">
+        <div class="wrapper">
+            <h3>vonkajšie</h3>
+            <div class="values outdoor">
                 <p>pripojenie <%= it.data?.[0]?.outdoorConnected %></p>
                 <p>teplota: <%= it.data?.[0]?.outdoorTemp / 100 %> °C</p>
                 <p>tlak: <%= it.data?.[0]?.outdoorPressure / 100 %> hPa</p>
