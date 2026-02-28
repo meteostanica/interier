@@ -107,7 +107,7 @@
         outdoorHumidity.textContent = data?.outdoorHumidity
         outdoorAltitude.textContent = data?.outdoorAltitude
     }, 10000)
-</string>
+</script>
 
 <% /* <h3>dáta</h3>
 
