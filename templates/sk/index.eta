@@ -101,7 +101,7 @@
 
         const xIcon = `<%~ xIcon %>`
 
-        outdoorConnected.textContent = data?.outdoorConnected ? `${tickIcon} pripojené` : `${xIcon} odpojené`
+        outdoorConnected.innerHTML = data?.outdoorConnected ? `${tickIcon} pripojené` : `${xIcon} odpojené`
         outdoorTemp.textContent = data?.outdoorTemp / 100
         outdoorPressure.textContent = data?.outdoorPressure / 100
         outdoorHumidity.textContent = data?.outdoorHumidity / 100
