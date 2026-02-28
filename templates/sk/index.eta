@@ -13,15 +13,16 @@
     </div>
 
     <div class="stats">
+        <h3>vnútorné</h3>
         <div class="indoor">
-            <h3>vnútorné</h3>
             <p>teplota: <%= it.data?.[0]?.indoorTemp / 100 %> °C</p>
             <p>tlak: <%= it.data?.[0]?.indoorPressure / 100 %> hPa</p>
             <p>vlhkosť: <%= it.data?.[0]?.indoorHumidity / 100 %>%</p>
             <p>nadmorská výška: <%= it.data?.[0]?.indoorAltitude / 100 %>m</p>
         </div>
+        
+        <h3>vonkajšie</h3>
         <div class="outdoor">
-            <h3>vonkajšie</h3>
             <p>pripojenie <%= it.data?.[0]?.outdoorConnected %></p>
             <p>teplota: <%= it.data?.[0]?.outdoorTemp / 100 %> °C</p>
             <p>tlak: <%= it.data?.[0]?.outdoorPressure / 100 %> hPa</p>
