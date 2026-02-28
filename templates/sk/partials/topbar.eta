@@ -45,13 +45,13 @@
 <header>
     <p><%~ timeIcon %> <span id="topbarTime"><%= date.toLocaleString('sk-SK', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) %></span></p>
     
-    <div class="middle">
+    <p><%~ dateIcon %> <span id="topbarDate"><%= date.toLocaleDateString('sk-SK', { weekday: "long", year: "numeric", month: "long", day: "numeric" }) %></span></p>
+    
+    <div class="end">
         <a role="button" href="/en"><%~ usFlag %></a>
         <a role="button" href="/settings"><%~ settingsIcon %></a>
     </div>
     
-    <p><%~ dateIcon %> <span id="topbarDate"><%= date.toLocaleDateString('sk-SK', { weekday: "long", year: "numeric", month: "long", day: "numeric" }) %></span></p>
-
     <script defer>
         setInterval(() => {
             const topbarTime = document.querySelector("#topbarTime")

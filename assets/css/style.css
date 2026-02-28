@@ -68,7 +68,7 @@ header {
     height: 1em;
 }
 
-header .middle {
+header .end {
     font-size: 1.2em;
     display: flex;
     gap: 1em;
