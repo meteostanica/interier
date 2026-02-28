@@ -92,20 +92,20 @@
         const outdoorHumidity = document.querySelector(`#outdoorHumidity`)
         const outdoorAltitude = document.querySelector(`#outdoorAltitude`)
 
-        indoorTemp.textContent = data?.indoorTemp
-        indoorPressure.textContent = data?.indoorPressure
-        indoorHumidity.textContent = data?.indoorHumidity
-        indoorAltitude.textContent = data?.indoorAltitude
+        indoorTemp.textContent = data?.indoorTemp / 100
+        indoorPressure.textContent = data?.indoorPressure / 100
+        indoorHumidity.textContent = data?.indoorHumidity / 100
+        indoorAltitude.textContent = data?.indoorAltitude / 100
 
-        const tickIcon = `<%= tickIcon %>`
+        const tickIcon = `<%~ tickIcon %>`
 
-        const xIcon = `<%= xIcon %>`
+        const xIcon = `<%~ xIcon %>`
 
         outdoorConnected.textContent = data?.outdoorConnected ? `${tickIcon} pripojené` : `${xIcon} odpojené`
-        outdoorTemp.textContent = data?.outdoorTemp
-        outdoorPressure.textContent = data?.outdoorPressure
-        outdoorHumidity.textContent = data?.outdoorHumidity
-        outdoorAltitude.textContent = data?.outdoorAltitude
+        outdoorTemp.textContent = data?.outdoorTemp / 100
+        outdoorPressure.textContent = data?.outdoorPressure / 100
+        outdoorHumidity.textContent = data?.outdoorHumidity / 100
+        outdoorAltitude.textContent = data?.outdoorAltitude / 100
     }, 10000)
 </script>
 
