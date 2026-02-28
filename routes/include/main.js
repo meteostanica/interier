@@ -12,3 +12,7 @@ export default (langName) => new Elysia()
     set.headers['content-type'] = 'text/html; charset=utf8'
     return eta.render(`${langName}/index`, { data })
   })
+  .get('/currentData', () => {
+    const data = Meteostanica.getData()
+    return data?.[0]
+  })
