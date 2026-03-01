@@ -100,7 +100,7 @@ header > * {
     height: 1em;
 }
 
-header .end {
+header .links {
     font-size: 1.3em;
     display: flex;
     gap: 1em;

@@ -72,12 +72,15 @@
 <% const date = new Date() %>
 
 <header>
+    <div class="links">
+        <a role="button" href="/en"><%~ usFlag %></a>
+    </div>
+
     <p><%~ timeIcon %> <span id="topbarTime"><%= date.toLocaleString('sk-SK', { hour: 'numeric', minute: 'numeric', second: 'numeric' }) %></span></p>
     
     <p><%~ dateIcon %> <span id="topbarDate"><%= date.toLocaleDateString('sk-SK', { weekday: "long", year: "numeric", month: "long", day: "numeric" }) %></span></p>
         
-    <div class="end">
-        <a role="button" href="/en"><%~ usFlag %></a>
+    <div class="links">
         <a role="button" href="/"><%~ homeIcon %></a>
         <a role="button" href="/history"><%~ historyIcon %></a>
         <a role="button" href="/settings"><%~ settingsIcon %></a>
