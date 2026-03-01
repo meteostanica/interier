@@ -1,0 +1,6 @@
+<% layout("/sk/history/layout") %>
+
+<%~ include("/sk/partials/topbar") %>
+
+<h2>história</h2>
+

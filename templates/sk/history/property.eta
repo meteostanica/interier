@@ -1,0 +1,32 @@
+<% layout("/sk/history/layout") %>
+
+<%~ include("/sk/partials/topbar") %>
+
+<h2>história <%= it?.property %></h2>
+
+<% if (it?.data?.length) { %>
+
+<%= JSON.stringify(it.data[0]) %>
+
+<table class="charts-css column show-primary-axis show-data-axes">
+    <% for (let i = 0; i < it.data.length; i++) { %>
+        <% const item = it.data?.[i] %>
+        
+        <% if (it.property === "outdoorConnected") { %>
+            <% item.value = item?.[it.property] %>
+            <% item.size = item.value %>
+        <% } else { %>
+            <% item.value = item?.[it.property] / 100 %>
+            <% item.size = item.value / 100 %>
+        <% } %>
+
+        <tr>
+            <td style="--size: <%= item.size %>;">
+                <span class="tooltip"> <%= item.value %> </span>
+            </td>
+            <% /* <td style="--size: <%= item.size %>;"> </td> */ %>
+        </tr>
+    <% } %>
+</table>
+
+<% } %>

@@ -3,10 +3,10 @@ body {
     margin: 0;
     display: flex;
     flex-direction: column;
-    /* font-size: 1.2rem; */
     padding-inline: 10%;
     font-family: sans-serif;
     line-height: 1.3;
+    font-size: 1.2em;
 }
 
 #mainStats {
@@ -16,12 +16,13 @@ body {
     margin: auto;
     justify-content: center;
     align-items: center;
-    padding-inline: 1rem;
+    padding: 1em;
 }
 
 .message {
-    padding: 0.5rem 2rem;
-    border-radius: 1rem;
+    padding: 0.5em 1em;
+    border-radius: 1em;
+    font-size: 1.1em;
     background-color: rgba(50, 50, 50, 0.3);
     border: 2px solid rgb(50, 50, 50);
     color: rgb(50, 50, 50);
@@ -61,8 +62,8 @@ body {
 
 #mainStats .stats .values {
     background-color: rgba(0, 0, 0, 0.1);
-    padding: 0.5rem 2rem;
-    border-radius: 1rem;
+    padding: 0.5em 1em;
+    border-radius: 1em;
     width: 10em;
     flex: 1;
     font-size: 1.2em;
@@ -93,7 +94,7 @@ header > * {
 }
 
 header .end {
-    font-size: 1.2em;
+    font-size: 1.3em;
     display: flex;
     gap: 1em;
     align-items: center;
@@ -108,12 +109,15 @@ input, button {
 [role="button"], button {
     background-color: rgba(0, 0, 0, 0.1);
     border-radius: 0.5em;
-    padding: 0.3em 1em;
+    padding: 0.5em 1em;
     text-decoration: none;
     color: initial;
     border: none;
     width: max-content;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
 }
 
 input {

@@ -29,4 +29,21 @@ export default class Meteostanica {
 
         return result
     }
+
+    static getDataProperty(property) {
+        const tableNames = meteostanicaDB.prepare(`PRAGMA table_info('data');`).all()
+
+        if (!tableNames.find(i => i.name === property)) return null
+
+        const statement = meteostanicaDB.prepare(`
+            SELECT ${property}
+            FROM data
+            ORDER BY timestamp DESC
+            LIMIT 10;
+        `)
+
+        const result = statement.all();
+
+        return result
+    }
 }

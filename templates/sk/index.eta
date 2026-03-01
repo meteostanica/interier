@@ -49,9 +49,9 @@
 
 <div id="mainStats">
     <% /* <div class="message error">
-        <p>Bola zistená vysoká teplota!</p>
-        <p>Bol zistený vysoký tlak!</p>
-        <p>Bola zistená vysoká vlhkosť!</p>
+        <p><%~ tempIcon %> Bola zistená vysoká vnútorná teplota!</p>
+        <p><%~ pressureIcon %> Bol zistený vysoký vnútorný tlak!</p>
+        <p><%~ humidityIcon %> Bola zistená vysoká vnútorná vlhkosť!</p>
     </div> */ %>
 
     <div class="stats">
