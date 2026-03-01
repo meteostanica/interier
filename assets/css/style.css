@@ -76,7 +76,7 @@ body {
     margin: 0.5em 0;
 }
 
-p {
+p, a, h2 {
     display: flex;
     align-items: center;
     gap: 0.5em;
@@ -113,7 +113,7 @@ input, button {
     font-size: 1em;
 }
 
-[role="button"], button {
+[role="button"], button, select, input {
     background-color: rgba(0, 0, 0, 0.1);
     border-radius: 0.5em;
     padding: 0.5em 1em;
@@ -125,12 +125,11 @@ input, button {
     display: flex;
     align-items: center;
     gap: 0.5em;
+    font-size: 1em;
+    height: max-content;
 }
 
-input {
-    background-color: rgba(0, 0, 0, 0.1);
-    border-radius: 0.5em;
-    padding: 0.3em 1em;
+input, select {
     border: 2px solid rgba(0, 0, 0);
 }
 
@@ -138,4 +137,27 @@ form {
     display: flex;
     flex-direction: column;
     gap: 1em;
+}
+
+.historyLinks {
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+    margin-block: 1em;
+    align-items: center;
+    justify-content: center;
+}
+
+#historyForm {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.container-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    align-items: center;
+    margin-block: 1em;
 }
