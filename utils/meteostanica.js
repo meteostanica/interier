@@ -90,7 +90,7 @@ export default class Meteostanica {
             SELECT strftime('%Y-%m', timestamp) AS timeMark, 
                 AVG(${property}) AS value
             FROM data
-            WHERE strftime('%Y', ts) = ? -- Pass 'YYYY' here
+            WHERE strftime('%Y', timestamp) = ? -- Pass 'YYYY' here
             GROUP BY timeMark
             ORDER BY timeMark;
         `)
