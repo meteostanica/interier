@@ -82,6 +82,10 @@ header {
     gap: 0 1em;
 }
 
+header > * {
+    margin-inline: auto;
+}
+
 .icon {
     display: inline-block;
     width: 1em;
