@@ -4,29 +4,45 @@
 
 <h2>história <%= it?.property %></h2>
 
-<% if (it?.data?.length) { %>
-
 <%= JSON.stringify(it.data[0]) %>
 
-<table class="charts-css column show-primary-axis show-data-axes">
-    <% for (let i = 0; i < it.data.length; i++) { %>
-        <% const item = it.data?.[i] %>
-        
-        <% if (it.property === "outdoorConnected") { %>
-            <% item.value = item?.[it.property] %>
-            <% item.size = item.value %>
-        <% } else { %>
-            <% item.value = item?.[it.property] / 100 %>
-            <% item.size = item.value / 100 %>
-        <% } %>
+<% const time = [] %>
+<% const data = [] %>
 
-        <tr>
-            <td style="--size: <%= item.size %>;">
-                <span class="tooltip"> <%= item.value %> </span>
-            </td>
-            <% /* <td style="--size: <%= item.size %>;"> </td> */ %>
-        </tr>
+<% for (const item of it.data) { %>
+    <% time.push(item.timeMark) %>
+    
+    <% if (it.property === "outdoorConnected") {%>
+        <% data.push(item.value) %>
+        <% continue %>
     <% } %>
-</table>
 
+    <% data.push(item.value / 100) %>
 <% } %>
+
+<div>
+    <canvas id="historyChart"></canvas>
+</div>
+
+<script>
+  const ctx = document.getElementById('historyChart');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: <%~ JSON.stringify(time) %>,
+      datasets: [{
+        label: `<%= it.property %>`,
+        data: <%~ JSON.stringify(data) %>,
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>

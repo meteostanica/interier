@@ -32,7 +32,6 @@ export default class Meteostanica {
 
     static getDataProperty(property) {
         const tableNames = meteostanicaDB.prepare(`PRAGMA table_info('data');`).all()
-
         if (!tableNames.find(i => i.name === property)) return null
 
         const statement = meteostanicaDB.prepare(`
@@ -42,6 +41,77 @@ export default class Meteostanica {
             LIMIT 10;
         `)
 
+        const result = statement.all();
+
+        return result
+    }
+
+    static getDataPropertyDaily(property, date) {
+        const tableNames = meteostanicaDB.prepare(`PRAGMA table_info('data');`).all()
+        if (!tableNames.find(i => i.name === property)) return null
+
+        const statement = meteostanicaDB.prepare(`
+            SELECT strftime('%Y-%m-%d %H:00:00', timestamp) AS timeMark, 
+                AVG(${property}) AS value
+            FROM data
+            WHERE date(timestamp) = ?  -- Pass 'YYYY-MM-DD' here
+            GROUP BY timeMark
+            ORDER BY timeMark;
+        `)
+        
+        const result = statement.all(date);
+
+        return result
+    }
+
+    static getDataPropertyMonthly(property, yearMonth) {
+        const tableNames = meteostanicaDB.prepare(`PRAGMA table_info('data');`).all()
+        if (!tableNames.find(i => i.name === property)) return null
+
+        const statement = meteostanicaDB.prepare(`
+            SELECT date(timestamp) AS timeMark, 
+                AVG(${property}) AS value
+            FROM data
+            WHERE strftime('%Y-%m', timestamp) = ? -- Pass 'YYYY-MM' here
+            GROUP BY timeMark
+            ORDER BY timeMark;
+        `)
+        
+        const result = statement.all(yearMonth);
+
+        return result
+    }
+
+    static getDataPropertyYearly(property, year) {
+        const tableNames = meteostanicaDB.prepare(`PRAGMA table_info('data');`).all()
+        if (!tableNames.find(i => i.name === property)) return null
+
+        const statement = meteostanicaDB.prepare(`
+            SELECT strftime('%Y-%m', timestamp) AS timeMark, 
+                AVG(${property}) AS value
+            FROM data
+            WHERE strftime('%Y', ts) = ? -- Pass 'YYYY' here
+            GROUP BY timeMark
+            ORDER BY timeMark;
+        `)
+        
+        const result = statement.all(year);
+
+        return result
+    }
+
+    static getDataPropertyAllTime(property) {
+        const tableNames = meteostanicaDB.prepare(`PRAGMA table_info('data');`).all()
+        if (!tableNames.find(i => i.name === property)) return null
+
+        const statement = meteostanicaDB.prepare(`
+            SELECT strftime('%Y', timestamp) AS timeMark, 
+                AVG(${property}) AS value
+            FROM data
+            GROUP BY timeMark
+            ORDER BY timeMark;
+        `)
+        
         const result = statement.all();
 
         return result

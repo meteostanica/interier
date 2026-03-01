@@ -67,6 +67,13 @@ body {
     width: 10em;
     flex: 1;
     font-size: 1.2em;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+#mainStats .stats .values p {
+    margin: 0.5em 0;
 }
 
 p {
