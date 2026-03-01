@@ -45,5 +45,10 @@
       <input type="text" id="cloudURL" name="cloudURL" placeholder="wss://meteostanica.com" value="<%= it.cloudURL ?? `wss://meteostanica.com` %>">
     </div>
 
+    <div>
+      <label for="websocketKey">websocket key</label>
+      <input type="text" id="websocketKey" name="websocketKey" value="<%= it.websocketKey ?? `` %>">
+    </div>
+
     <button type="submit">save</button>
 </form>

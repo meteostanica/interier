@@ -36,7 +36,8 @@ const icons = {
 export default {
     settings: {
         errors: {
-            noCloudURL: () => `you need to provide a cloud url.`
+            noCloudURL: () => `you need to provide a cloud url.`,
+            noWebsocketKey: () => `you need to provide a websocket key.`
         }
     },
 
