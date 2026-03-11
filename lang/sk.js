@@ -1,3 +1,22 @@
+const general = {
+    dateFormats: {
+        months: {
+            [`01`]: () => `január`,
+            [`02`]: () => `február`,
+            [`03`]: () => `marec`,
+            [`04`]: () => `apríl`,
+            [`05`]: () => `máj`,
+            [`06`]: () => `jún`,
+            [`07`]: () => `júl`,
+            [`08`]: () => `august`,
+            [`09`]: () => `september`,
+            [`10`]: () => `október`,
+            [`11`]: () => `november`,
+            [`12`]: () => `december`,
+        }
+    },
+}
+
 const icons = {
     tempIcon: () => `
         <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -34,6 +53,9 @@ const icons = {
 }
 
 export default {
+    general,
+    icons,
+
     settings: {
         errors: {
             noCloudURL: () => `musíte zadať cloud url.`,
@@ -54,22 +76,5 @@ export default {
             outdoorHumidity: () => `${icons.humidityIcon()} vonkajšia vlhkosť`,
             outdoorAltitude: () => `${icons.altitudeIcon()} vonkajšia nadmorská výška`,
         },
-
-        dateFormats: {
-            months: {
-                [`01`]: () => `január`,
-                [`02`]: () => `február`,
-                [`03`]: () => `marec`,
-                [`04`]: () => `apríl`,
-                [`05`]: () => `máj`,
-                [`06`]: () => `jún`,
-                [`07`]: () => `júl`,
-                [`08`]: () => `august`,
-                [`09`]: () => `september`,
-                [`10`]: () => `október`,
-                [`11`]: () => `november`,
-                [`12`]: () => `december`,
-            }
-        }
     }
 }

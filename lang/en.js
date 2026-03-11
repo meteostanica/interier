@@ -1,3 +1,22 @@
+const general = {
+    dateFormats: {
+        months: {
+            [`01`]: () => `January`,
+            [`02`]: () => `February`,
+            [`03`]: () => `March`,
+            [`04`]: () => `April`,
+            [`05`]: () => `May`,
+            [`06`]: () => `June`,
+            [`07`]: () => `July`,
+            [`08`]: () => `August`,
+            [`09`]: () => `September`,
+            [`10`]: () => `October`,
+            [`11`]: () => `November`,
+            [`12`]: () => `December`,
+        }
+    },
+}
+
 const icons = {
     tempIcon: () => `
         <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -34,6 +53,9 @@ const icons = {
 }
 
 export default {
+    general,
+    icons,
+    
     settings: {
         errors: {
             noCloudURL: () => `you need to provide a cloud url.`,
@@ -55,21 +77,6 @@ export default {
             outdoorAltitude: () => `${icons.altitudeIcon()} outdoor altitude`,
         },
 
-        dateFormats: {            
-            months: {
-                [`01`]: () => `January`,
-                [`02`]: () => `February`,
-                [`03`]: () => `March`,
-                [`04`]: () => `April`,
-                [`05`]: () => `May`,
-                [`06`]: () => `June`,
-                [`07`]: () => `July`,
-                [`08`]: () => `August`,
-                [`09`]: () => `September`,
-                [`10`]: () => `October`,
-                [`11`]: () => `November`,
-                [`12`]: () => `December`,
-            }
-        }
+
     }
 }
