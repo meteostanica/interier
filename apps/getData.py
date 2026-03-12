@@ -68,7 +68,7 @@ async def ble_task():
                     await asyncio.sleep(1)
         except Exception as e:
             outdoorConnected = 0
-            print("exception while connecting or getting data", e)
+            print(f"exception while connecting or getting data {e}")
 
 async def sensor_task():
     global indoorValues
