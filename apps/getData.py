@@ -59,7 +59,7 @@ async def ble_task():
         await asyncio.sleep(2)
 
         try:
-            async with BleakClient(device) as client:
+            async with BleakClient(device, timeout=60.0) as client:
                 outdoorConnected = 1
                 print(f"connected to {outdoorName}")
 
