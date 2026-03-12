@@ -6,6 +6,7 @@ import sqlite3
 from dotenv import load_dotenv
 import os
 import signal
+import logging
 
 import smbus2
 import bme280
@@ -68,8 +69,7 @@ async def ble_task():
                     await asyncio.sleep(1)
         except Exception as e:
             outdoorConnected = 0
-            print(f"exception while connecting or getting data {e}")
-
+            logging.exception("Exception while connecting or getting data")
 async def sensor_task():
     global indoorValues
     
