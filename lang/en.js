@@ -36,15 +36,6 @@ const icons = {
         </svg>
     `,
 
-    altitudeIcon: () => `
-        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <path d="m16 12l-4-4l-4 4m4 4V8" />
-            </g>
-        </svg>
-    `,
-
     bluetoothConnectionIcon: () => `
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
             <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 7l10 10l-5 5V2l5 5L7 17m11-5h3M3 12h3" />
@@ -68,15 +59,11 @@ export default {
             indoorTemp: () => `${icons.tempIcon()} indoor temperature`,
             indoorPressure: () => `${icons.pressureIcon()} indoor pressure`,
             indoorHumidity: () => `${icons.humidityIcon()} indoor humidity`,
-            indoorAltitude: () => `${icons.altitudeIcon()} indoor altitude`,
 
             outdoorConnected: () => `${icons.bluetoothConnectionIcon()} external unit connection`,
             outdoorTemp: () => `${icons.tempIcon()} outdoor temperature`,
             outdoorPressure: () => `${icons.pressureIcon()} outdoor pressure`,
             outdoorHumidity: () => `${icons.humidityIcon()} outdoor humidity`,
-            outdoorAltitude: () => `${icons.altitudeIcon()} outdoor altitude`,
         },
-
-
     }
 }

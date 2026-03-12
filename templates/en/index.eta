@@ -38,15 +38,6 @@
     </svg>
 ` %>
 
-<% const altitudeIcon = `
-    <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-            <circle cx="12" cy="12" r="10" />
-            <path d="m16 12l-4-4l-4 4m4 4V8" />
-        </g>
-    </svg>
-` %>
-
 <div id="mainStats">
     <% /* <div class="message error">
         <p>High temperature was detcted!</p>
@@ -61,7 +52,6 @@
                 <p><a role="button" href="/en/history/indoorTemp"><%~ tempIcon %></a> <span id="indoorTemp"><%= it.data?.[0]?.indoorTemp / 100 %></span> °C</p>
                 <p><a role="button" href="/en/history/indoorPressure"><%~ pressureIcon %></a> <span id="indoorPressure"><%= it.data?.[0]?.indoorPressure / 100 %></span> hPa</p>
                 <p><a role="button" href="/en/history/indoorHumidity"><%~ humidityIcon %></a> <span id="indoorHumidity"><%= it.data?.[0]?.indoorHumidity / 100 %></span> %</p>
-                <p><a role="button" href="/en/history/indoorAltitude"><%~ altitudeIcon %></a> <span id="indoorAltitude"><%= it.data?.[0]?.indoorAltitude / 100 %></span> m</p>
             </div>
         </div>
 
@@ -72,7 +62,6 @@
                 <p><a role="button" href="/en/history/outdoorTemp"><%~ tempIcon %></a> <span id="outdoorTemp"><%= it.data?.[0]?.outdoorTemp / 100 %></span> °C</p>
                 <p><a role="button" href="/en/history/outdoorPressure"><%~ pressureIcon %></a> <span id="outdoorPressure"><%= it.data?.[0]?.outdoorPressure / 100 %></span> hPa</p>
                 <p><a role="button" href="/en/history/outdoorHumidity"><%~ humidityIcon %></a> <span id="outdoorHumidity"><%= it.data?.[0]?.outdoorHumidity / 100 %></span> %</p>
-                <p><a role="button" href="/en/history/outdoorAltitude"><%~ altitudeIcon %></a> <span id="outdoorAltitude"><%= it.data?.[0]?.outdoorAltitude / 100 %></span> m</p>
             </div>
         </div>
     </div>
@@ -86,7 +75,6 @@
         const indoorTemp = document.querySelector(`#indoorTemp`)
         const indoorPressure = document.querySelector(`#indoorPressure`)
         const indoorHumidity = document.querySelector(`#indoorHumidity`)
-        const indoorAltitude = document.querySelector(`#indoorAltitude`)
 
         const outdoorConnectedIcon = document.querySelector(`#outdoorConnectedIcon`)
         const outdoorConnectedText = document.querySelector(`#outdoorConnectedText`)
@@ -94,12 +82,10 @@
         const outdoorTemp = document.querySelector(`#outdoorTemp`)
         const outdoorPressure = document.querySelector(`#outdoorPressure`)
         const outdoorHumidity = document.querySelector(`#outdoorHumidity`)
-        const outdoorAltitude = document.querySelector(`#outdoorAltitude`)
 
         indoorTemp.textContent = data?.indoorTemp / 100
         indoorPressure.textContent = data?.indoorPressure / 100
         indoorHumidity.textContent = data?.indoorHumidity / 100
-        indoorAltitude.textContent = data?.indoorAltitude / 100
 
         const tickIcon = `<%~ tickIcon %>`
 
@@ -111,6 +97,5 @@
         outdoorTemp.textContent = data?.outdoorTemp / 100
         outdoorPressure.textContent = data?.outdoorPressure / 100
         outdoorHumidity.textContent = data?.outdoorHumidity / 100
-        outdoorAltitude.textContent = data?.outdoorAltitude / 100
     }, 10000)
 </script>

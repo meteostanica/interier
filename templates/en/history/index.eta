@@ -19,7 +19,6 @@
     <a role="button" href="/en/history/indoorTemp"><%~ it?.lang?.history.properties?.indoorTemp() %></a>
     <a role="button" href="/en/history/indoorPressure"><%~ it?.lang?.history.properties?.indoorPressure() %></a>
     <a role="button" href="/en/history/indoorHumidity"><%~ it?.lang?.history.properties?.indoorHumidity() %></a>
-    <a role="button" href="/en/history/indoorAltitude"><%~ it?.lang?.history.properties?.indoorAltitude() %></a>
 </div>
 
 <h3>outdoor</h3>
@@ -29,5 +28,4 @@
     <a role="button" href="/en/history/outdoorTemp"><%~ it?.lang?.history.properties?.outdoorTemp() %></a>
     <a role="button" href="/en/history/outdoorPressure"><%~ it?.lang?.history.properties?.outdoorPressure() %></a>
     <a role="button" href="/en/history/outdoorHumidity"><%~ it?.lang?.history.properties?.outdoorHumidity() %></a>
-    <a role="button" href="/en/history/outdoorAltitude"><%~ it?.lang?.history.properties?.outdoorAltitude() %></a>
 </div>
